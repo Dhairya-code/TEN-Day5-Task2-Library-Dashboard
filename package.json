@@ -1,0 +1,9 @@
+{
+  "name": "day-5-task-2-library-dashboard",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  }
+}

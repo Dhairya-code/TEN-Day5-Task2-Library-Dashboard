@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LibraFlow — Library Management Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="shell">
+    <header class="dash-header">
+      <div>
+        <p class="eyebrow">Library Management System</p>
+        <h1>LibraFlow Dashboard</h1>
+      </div>
+      <div class="header-actions">
+        <span id="status-pill" class="status-pill">0% Borrowed</span>
+        <button id="toggle-log-btn" type="button" class="btn btn-outline" aria-expanded="false" aria-controls="error-log-panel">
+          Error Log (<span id="error-count">0</span>)
+        </button>
+      </div>
+    </header>
+
+    <main class="dash-main">
+      <!-- Error Log Drawer -->
+      <section id="error-log-panel" class="panel error-panel hidden" aria-label="System error log">
+        <div class="panel-head">
+          <h2>System Error Log</h2>
+          <button id="clear-log-btn" type="button" class="btn btn-outline btn-sm">Clear Log</button>
+        </div>
+        <ul id="error-log-list" class="error-log-list">
+          <li class="muted">No errors recorded.</li>
+        </ul>
+      </section>
+
+      <!-- Live Statistics -->
+      <section class="stats-grid" aria-label="Catalog statistics">
+        <article class="stat-card">
+          <span class="stat-label">Total Books</span>
+          <strong id="stat-total" class="stat-value">0</strong>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">Available</span>
+          <strong id="stat-available" class="stat-value stat-available">0</strong>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">Borrowed</span>
+          <strong id="stat-borrowed" class="stat-value stat-borrowed">0</strong>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">Overdue</span>
+          <strong id="stat-overdue" class="stat-value stat-overdue">0</strong>
+        </article>
+      </section>
+
+      <!-- Add Book Composer -->
+      <section class="panel" aria-labelledby="add-book-heading">
+        <h2 id="add-book-heading">Add New Book</h2>
+        <form id="add-book-form" class="add-form" novalidate>
+          <label class="field">
+            <span>Title</span>
+            <input id="book-title" name="title" type="text" placeholder="e.g. Designing Data-Intensive Applications">
+          </label>
+          <label class="field">
+            <span>Author</span>
+            <input id="book-author" name="author" type="text" placeholder="e.g. Martin Kleppmann">
+          </label>
+          <label class="field">
+            <span>ISBN</span>
+            <input id="book-isbn" name="isbn" type="text" placeholder="e.g. 978-1449373320">
+          </label>
+          <label class="field">
+            <span>Category</span>
+            <select id="book-category" name="category">
+              <option value="Computer Science">Computer Science</option>
+              <option value="Fiction">Fiction</option>
+              <option value="History">History</option>
+              <option value="Science">Science</option>
+            </select>
+          </label>
+          <button type="submit" class="btn btn-primary">Add Book</button>
+        </form>
+        <p id="form-error" class="form-error hidden" role="alert"></p>
+      </section>
+
+      <!-- Real-Time Search & Filter Board -->
+      <section class="panel" aria-label="Book catalog">
+        <div class="toolbar">
+          <input
+            id="search-input"
+            type="search"
+            placeholder="Search by title, author, or ISBN..."
+            aria-label="Search books by title, author, or ISBN"
+            class="search-input"
+          >
+
+          <div class="toolbar-filters">
+            <div class="tabs" role="tablist" aria-label="Filter by availability">
+              <button type="button" role="tab" aria-selected="true" class="tab is-active" data-status="all">All</button>
+              <button type="button" role="tab" aria-selected="false" class="tab" data-status="available">Available</button>
+              <button type="button" role="tab" aria-selected="false" class="tab" data-status="borrowed">Borrowed</button>
+              <button type="button" role="tab" aria-selected="false" class="tab" data-status="overdue">Overdue</button>
+            </div>
+
+            <select id="category-filter" aria-label="Filter by category" class="category-select">
+              <option value="all">All Categories</option>
+              <option value="Computer Science">Computer Science</option>
+              <option value="Fiction">Fiction</option>
+              <option value="History">History</option>
+              <option value="Science">Science</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="book-list" class="book-list" aria-live="polite"></div>
+
+        <div id="empty-state" class="empty-state hidden">
+          <p id="empty-title" class="empty-title">No matching books</p>
+          <p id="empty-subtitle" class="muted">Adjust your search or status filter to view titles.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
